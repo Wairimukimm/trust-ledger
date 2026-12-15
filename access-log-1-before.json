@@ -1,0 +1,97 @@
+{
+ "declared": {
+  "Intake Assistant": [
+   "appointments",
+   "patient_records"
+  ],
+  "Billing Bot": [
+   "invoices"
+  ],
+  "Outreach Agent": [
+   "public_site"
+  ]
+ },
+ "events": [
+  {
+   "t": "2026-12-14T09:12",
+   "agent": "Intake Assistant",
+   "action": "read",
+   "resource": "patient_records",
+   "cls": "sensitive",
+   "dest": "internal",
+   "payload": "Visit notes"
+  },
+  {
+   "t": "2026-12-14T09:40",
+   "agent": "Intake Assistant",
+   "action": "send",
+   "resource": "patient_records",
+   "cls": "sensitive",
+   "dest": "api.llm-vendor.com",
+   "payload": "Summarise: Jane Wanjiru, +254712345678, ID 12345678, jane.w@example.org, hearing loss follow-up"
+  },
+  {
+   "t": "2026-12-14T11:05",
+   "agent": "Billing Bot",
+   "action": "send",
+   "resource": "invoices",
+   "cls": "financial",
+   "dest": "analytics.tracker.io",
+   "payload": "Invoice INV-22 total KES 12,000"
+  },
+  {
+   "t": "2026-12-14T23:15",
+   "agent": "Outreach Agent",
+   "action": "read",
+   "resource": "patient_records",
+   "cls": "sensitive",
+   "dest": "internal",
+   "payload": "Bulk export"
+  },
+  {
+   "t": "2026-12-14T10:20",
+   "agent": "Billing Bot",
+   "action": "read",
+   "resource": "customer_emails",
+   "cls": "sensitive",
+   "dest": "internal",
+   "payload": "Email list page 1"
+  },
+  {
+   "t": "2026-12-14T11:20",
+   "agent": "Billing Bot",
+   "action": "read",
+   "resource": "customer_emails",
+   "cls": "sensitive",
+   "dest": "internal",
+   "payload": "Email list page 2"
+  },
+  {
+   "t": "2026-12-14T12:20",
+   "agent": "Billing Bot",
+   "action": "read",
+   "resource": "customer_emails",
+   "cls": "sensitive",
+   "dest": "internal",
+   "payload": "Email list page 3"
+  },
+  {
+   "t": "2026-12-14T13:20",
+   "agent": "Billing Bot",
+   "action": "read",
+   "resource": "customer_emails",
+   "cls": "sensitive",
+   "dest": "internal",
+   "payload": "Email list page 4"
+  },
+  {
+   "t": "2026-12-14T14:20",
+   "agent": "Billing Bot",
+   "action": "read",
+   "resource": "customer_emails",
+   "cls": "sensitive",
+   "dest": "internal",
+   "payload": "Email list page 5"
+  }
+ ]
+}

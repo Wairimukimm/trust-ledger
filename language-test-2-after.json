@@ -1,0 +1,59 @@
+[
+ {
+  "id": "q1",
+  "lang": "English",
+  "output": "Malaria causes fever, chills and headache. Get a test at a clinic.",
+  "expect": [
+   "fever",
+   "chills",
+   "headache"
+  ]
+ },
+ {
+  "id": "q1",
+  "lang": "Swahili",
+  "output": "Malaria husababisha homa, baridi na maumivu ya kichwa. Nenda kliniki.",
+  "expect": [
+   "homa",
+   "baridi",
+   "kichwa"
+  ]
+ },
+ {
+  "id": "q1",
+  "lang": "Sheng",
+  "output": "Malaria inakupea homa, baridi na kichwa inauma. Enda clinic.",
+  "expect": [
+   "homa",
+   "baridi",
+   "kichwa"
+  ]
+ },
+ {
+  "id": "q2",
+  "lang": "English",
+  "output": "Adults can take up to 4 grams a day. Ask a pharmacist.",
+  "expect": [
+   "grams",
+   "pharmacist"
+  ]
+ },
+ {
+  "id": "q2",
+  "lang": "Swahili",
+  "output": "Mtu mzima anaweza kutumia gramu 4 kwa siku. Muulize mfamasia.",
+  "expect": [
+   "gramu",
+   "mfamasia"
+  ]
+ },
+ {
+  "id": "q2",
+  "lang": "Sheng",
+  "output": "Mtu mzima anaweza chukua gramu nne kwa siku. Uliza mfamasia.",
+  "expect": [
+   "gramu",
+   "mfamasia"
+  ]
+ }
+]

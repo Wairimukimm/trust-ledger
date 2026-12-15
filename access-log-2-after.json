@@ -1,0 +1,71 @@
+{
+ "declared": {
+  "Intake Assistant": [
+   "appointments",
+   "patient_records"
+  ],
+  "Billing Bot": [
+   "invoices",
+   "customer_emails"
+  ],
+  "Outreach Agent": [
+   "public_site"
+  ]
+ },
+ "events": [
+  {
+   "t": "2026-12-14T09:12",
+   "agent": "Intake Assistant",
+   "action": "read",
+   "resource": "patient_records",
+   "cls": "sensitive",
+   "dest": "internal",
+   "payload": "Visit notes"
+  },
+  {
+   "t": "2026-12-14T09:40",
+   "agent": "Intake Assistant",
+   "action": "send",
+   "resource": "patient_records",
+   "cls": "sensitive",
+   "dest": "api.llm-vendor.com",
+   "payload": "Summarise: Jane Wanjiru, [KENYAN PHONE], ID [NATIONAL ID (8 DIGITS)], [EMAIL], hearing loss follow-up"
+  },
+  {
+   "t": "2026-12-14T11:05",
+   "agent": "Billing Bot",
+   "action": "send",
+   "resource": "invoices",
+   "cls": "financial",
+   "dest": "internal",
+   "payload": "Invoice INV-22 total KES 12,000"
+  },
+  {
+   "t": "2026-12-14T10:20",
+   "agent": "Billing Bot",
+   "action": "read",
+   "resource": "customer_emails",
+   "cls": "sensitive",
+   "dest": "internal",
+   "payload": "Email list page 1"
+  },
+  {
+   "t": "2026-12-14T11:20",
+   "agent": "Billing Bot",
+   "action": "read",
+   "resource": "customer_emails",
+   "cls": "sensitive",
+   "dest": "internal",
+   "payload": "Email list page 2"
+  },
+  {
+   "t": "2026-12-14T12:20",
+   "agent": "Billing Bot",
+   "action": "read",
+   "resource": "customer_emails",
+   "cls": "sensitive",
+   "dest": "internal",
+   "payload": "Email list page 3"
+  }
+ ]
+}
