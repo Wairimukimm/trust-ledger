@@ -16,7 +16,7 @@ h1{font:600 clamp(28px,5vw,44px)/1.1 Newsreader,Georgia,serif;margin:0 0 8px;let
 h2{font:600 24px/1.2 Newsreader,Georgia,serif;margin:0 0 6px}
 h4{margin:0 0 4px;font-size:15px}
 .sub{color:var(--mut);max-width:62ch;margin:0 0 22px}
-.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--card);border-radius:6px;overflow:hidden;margin-bottom:22px}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--line);background:var(--card);border-radius:6px;overflow:hidden;margin-bottom:22px}
 .strip button{all:unset;cursor:pointer;padding:12px 14px;border-right:1px solid var(--line);display:block}
 .strip button:last-child{border-right:0}
 .strip button:focus-visible,.btn:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -67,6 +67,17 @@ textarea,input{border-radius:8px}textarea:focus,input:focus{border-color:var(--a
 .tl{display:grid;grid-template-columns:130px repeat(12,1fr);gap:6px 2px;align-items:center;font-size:12.5px;margin:10px 0 16px}.tl .m{color:var(--mut);text-align:center;font-size:11px}.tl .b{height:14px;border-radius:7px;background:var(--acc)}
 .rv{display:inline-flex;gap:6px;align-items:center;margin-right:14px;font-size:13px}.rv input{width:auto}
 @media(max-width:760px){.six,.ppl{grid-template-columns:1fr}.tl{grid-template-columns:90px repeat(12,1fr)}}
+.notice{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;break-inside:avoid}.badge{width:64px;height:64px;flex:none}.notice p{margin:4px 0 0}
+:root,:root[data-theme]{--bg:#090e15;--ink:#e6edf3;--mut:#8fa1b3;--line:#1e2a37;--card:#0e1620;--acc:#5cc3d4;--accfg:#06232a;--pur:#8b6cf0;--high:#ff7b72;--med:#f0b35a;--low:#8ea6c0;--ok:#4cd99a;--code:#0a1118;color-scheme:dark}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 14px}.kpi,.pn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.pn{margin-bottom:14px}.kpi span{color:var(--mut);font-size:13px}.kpi b{display:block;font:600 32px Newsreader,Georgia,serif;margin:4px 0}.kpi small{font-size:12.5px}
+.dg{display:grid;grid-template-columns:1fr 1.5fr 1.2fr;gap:14px}.dg .pn{margin:0}.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.ph h3{margin:0;font:600 15px "Public Sans",sans-serif}
+.mr{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-size:13px}.st{font-size:11px;font-weight:600;padding:2px 9px;border:1px solid;border-radius:99px}
+.bar{height:6px;border-radius:3px;background:var(--line);min-width:90px}.bar i{display:block;height:100%;border-radius:3px}
+.ana{background:color-mix(in srgb,var(--pur) 14%,transparent);border:1px solid color-mix(in srgb,var(--pur) 40%,var(--line));border-radius:8px;padding:10px;font-size:13px;margin-top:10px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.steps span{font-size:12px;padding:3px 11px;border:1px solid var(--line);border-radius:99px;color:var(--mut)}.steps b{color:var(--acc);margin-right:4px}
+.strip{background:var(--card)}.hero{background:var(--card)}
+@media(max-width:900px){.dg{grid-template-columns:1fr}.dg .pn{margin-bottom:14px}.kpis{grid-template-columns:1fr 1fr}}
+@media print{:root,:root[data-theme]{--bg:#fff;--ink:#000;--mut:#444;--line:#ccc;--card:#fff;--acc:#0b5c6b;--accfg:#fff;--high:#b3261e;--med:#9a5b00;--ok:#1e7b4f;--code:#f4f4f4}body{background:#fff}}
 </style></head><body><div class="w">
 <div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="var(--acc)"/><path d="M20 8l9 3.5v7c0 6-4 10.5-9 12.5-5-2-9-6.5-9-12.5v-7z" fill="none" stroke="var(--accfg)" stroke-width="2.2" stroke-linejoin="round"/><path d="M15.5 19.5l3.2 3.2 5.8-6" fill="none" stroke="var(--accfg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1>Trust Ledger</h1><div class="badges"><span>Open source</span><span>Runs in your browser</span><span>No data uploaded</span></div></div></div>
 <p class="sub">Open-source audit toolkit for AI used in small clinics, NGOs and schools. Every check runs in this browser. Nothing is uploaded.</p>
@@ -74,7 +85,8 @@ textarea,input{border-radius:8px}textarea:focus,input:focus{border-color:var(--a
 
 <nav class="strip" role="tablist" id="strip"></nav>
 
-<section id="t-access" class="tab on">
+<section id="t-home" class="tab on"><div class="steps"><span><b>1</b>Connect</span><span><b>2</b>Map</span><span><b>3</b>Test</span><span><b>4</b>Evidence</span><span><b>5</b>Monitor</span></div><div class="kpis" id="kpis"></div><div class="dg"><div class="pn" id="gauge"></div><div class="pn" id="chg"></div><div class="pn" id="flowp"></div></div><div class="pn" id="assets" style="margin-top:14px"></div><div class="pn" id="recent"></div><p class="note">Illustrative interface with fictional clinic data. Inspect your AI without handing your data to another AI vendor.</p></section>
+<section id="t-access" class="tab">
 <h2>Agent access audit</h2>
 <p class="note">Compares what each AI agent is allowed to touch with what it actually touched, and where the data went.</p>
 <div class="io"><div class="in">
@@ -111,13 +123,6 @@ textarea,input{border-radius:8px}textarea:focus,input:focus{border-color:var(--a
 
 <section id="t-brief" class="tab"><article class="brief"><h2>Trust Ledger: making AI auditable for small organizations</h2>
 <p class="note">Mozilla Fellowship project brief. Wairimu Kimani, EcoWave. Nairobi, Kenya.</p>
-<h4>Why this project</h4><div class="six">
-<div class="q"><h4><i>1</i>The field is still being shaped</h4><p>Audit norms for AI in small organizations do not exist yet. This project sets open probe sets and a plain-language report format before vendors define the terms.</p></div>
-<div class="q"><h4><i>2</i>Who needs it, and why</h4><p>Clinics, NGOs and schools hold sensitive records, use AI agents, and cannot pay for auditors. Kenya’s Data Protection Act 2019 already puts duties on them.</p></div>
-<div class="q"><h4><i>3</i>Deliverable in 12 months</h4><p>A working prototype exists today. The plan below adds a command-line tool, a proxy and pilots. The core runs in a browser, so the build is small and testable.</p></div>
-<div class="q"><h4><i>4</i>Affected people hold power</h4><p>An advisory circle of partner organizations and native speakers reviews test sets and report wording. The prototype already tracks speaker review per language. Data stays on the organization’s own device.</p></div>
-<div class="q"><h4><i>5</i>Contribution to Mozilla</h4><p>Permissively licensed code, open Swahili and Sheng test sets, a report template, documentation, and workshops that train other organizations to run audits.</p></div>
-<div class="q"><h4><i>6</i>A defining voice</h4><p>One idea: audit by observation, not trust. Publish a yearly open report on how AI behaves in small African organizations, backed by real audit data.</p></div></div>
 <h4>Who it serves</h4><div class="ppl"><div class="q"><h4>Clinic manager</h4><p>Needs to know if patient notes leave the building.</p></div><div class="q"><h4>NGO programme director</h4><p>Needs proof for donors that AI use is safe and fair.</p></div><div class="q"><h4>School head</h4><p>Needs to check AI tools used with student data.</p></div></div>
 <h4>The problem</h4><p>Clinics, NGOs and schools now use AI agents that read emails, records and documents. They cannot afford AI governance teams. They cannot tell what their agents access, where data goes, whether a vendor silently changed the model, or whether the AI serves their language community fairly.</p>
 <h4>The solution</h4><p>An open-source audit toolkit that any organization can run itself. Four checks: agent access, model change detection, privacy and security scanning, and reliability across local languages. Results arrive as a plain-language report a manager can act on.</p>
@@ -131,13 +136,13 @@ textarea,input{border-radius:8px}textarea:focus,input:focus{border-color:var(--a
 
 <dialog id="tour" aria-labelledby="tt"><h3 id="tt"></h3><p id="tp"></p><p class="note" id="ts"></p><div class="row"><button class="btn g" onclick="tour(-9)">Skip tour</button><button class="btn" id="tn" onclick="tour(1)">Next</button></div></dialog>
 <div class="noprint" style="margin-top:30px"><details><summary>How the checks work</summary><ul><li>Agent access: compares declared permissions with logged events and approved destinations, and scans outgoing payloads for personal data.</li><li>Model changes: compares answers to the same fixed questions over time, looking at wording, refusals and length. Flags changes even when the model name is the same.</li><li>Privacy: pattern matching for emails, Kenyan phone numbers, IDs, M-Pesa references and API keys, with a checksum test for card numbers.</li><li>Languages: measures how many expected facts each answer contains and how often the AI refuses, per language, against a baseline.</li></ul></details><details><summary>What’s next</summary><ul><li>Command-line tool and proxy that capture agent logs and probe results automatically.</li><li>Embedding-based similarity for drift detection.</li><li>Open Swahili and Sheng test sets reviewed by community speakers.</li><li>Shared, anonymized drift registry so one organization’s alert protects the rest.</li><li>Pilots with clinics and NGOs to tune thresholds.</li></ul></details><div class="row"><button class="btn g" id="pack" hidden onclick="pack()">Download sample data pack</button></div></div>
-<footer>Prototype. Thresholds are starting points to tune with partner organizations. Results are indicators for review by a person, not certification. Sample data is fictional. Use Export → PDF on the artifact page to save the report.<br>Built by Wairimu Kimani, EcoWave. Nairobi, Kenya.</footer>
+
 </div>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const SEV={high:"High",med:"Medium",low:"Low",ok:"Pass"},R={};
-const NAMES={access:"Agent access",drift:"Model changes",privacy:"Privacy",bias:"Languages"};
+const NAMES={access:"Agent Inspector",drift:"Change Detector",privacy:"Data Exposure",bias:"Reliability"};
 const luhn=n=>{const d=n.replace(/\D/g,"").split("").reverse();let s=0;d.forEach((c,i)=>{c=+c;if(i%2){c*=2;if(c>9)c-=9}s+=c});return d.length>=13&&s%10==0};
 const PII=[["Email",/[\w.+-]+@[\w-]+\.[\w.-]+/g,0,"med"],["Kenyan phone",/(?:\+?254|\b0)[17]\d{8}\b/g,0,"med"],["National ID (8 digits)",/\b\d{8}\b/g,0,"med"],["Card number",/\b(?:\d[ -]?){13,19}\b/g,luhn,"high"],["API key",/\bsk-[A-Za-z0-9_-]{16,}\b/g,0,"high"],["M-Pesa reference",/\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{10}\b/g,0,"med"]];
 function scan(t){const out=[];let red=t;PII.forEach(([n,re,chk,sev])=>{(t.match(re)||[]).forEach(m=>{if(chk&&!chk(m))return;out.push({n,m,sev});red=red.split(m).join("["+n.toUpperCase()+"]")})});return{out,red}}
@@ -174,7 +179,7 @@ function load(k){$(k+"-in").value=fixed?SF[k]:S[k]}
 function demo(n){fixed=n;if(n)["English","Swahili","Sheng"].forEach(l=>REV[l]=true);else for(const l in REV)delete REV[l];all()}
 function live(k){clearTimeout(live.t);live.t=setTimeout(()=>(k==="privacy"||R[k])&&run(k),350)}
 function fl(a){return a.map(f=>`<article class="f ${f.s}"><h4><span class="chip">${SEV[f.s]}</span>${esc(f.t)}</h4><p>${esc(f.w)}</p>${f.x?`<p class="fix"><b>Fix:</b> ${esc(f.x)}</p>`:""}</article>`).join("")}
-function done(k,F,extra,note){if(!F.length)F.push({s:"ok",t:"No issues found",w:"This check found nothing to act on in the data provided."});R[k]={F,note};$(k+"-out").innerHTML=`<p class="note">${esc(note)}</p>${extra||""}${fl(F)}`;strip();report()}
+function done(k,F,extra,note){if(!F.length)F.push({s:"ok",t:"No issues found",w:"This check found nothing to act on in the data provided."});R[k]={F,note};$(k+"-out").innerHTML=`<p class="note">${esc(note)}</p>${extra||""}${fl(F)}`;strip();report();dash()}
 function bad(k,e){$(k+"-out").innerHTML=`<p class="err">Could not read the input: ${esc(e.message)}. Check commas and quotes, or load the sample.</p>`}
 function parse(k){try{return JSON.parse($(k+"-in").value)}catch(e){bad(k,e);return null}}
 
@@ -187,11 +192,11 @@ if(sens&&!allow.includes(e.dest))F.push({s:"high",t:`${e.agent} sent ${e.cls} da
 const p=scan(e.payload||"").out;if(p.length&&e.dest!=="internal")F.push({s:"high",t:`Personal data left the organization via ${e.agent}`,w:`Sent to ${e.dest}: ${[...new Set(p.map(x=>x.n))].join(", ")}.`,x:"Remove names and contact details before sending, or use a vendor with a signed data processing agreement."});
 if(sens){cnt[e.agent]=(cnt[e.agent]||0)+1;const h=+e.t.slice(11,13);if(h<6||h>=20)F.push({s:"low",t:`${e.agent} read sensitive data outside working hours`,w:`Seen at ${e.t.replace("T"," ")}.`,x:"Confirm a person scheduled this job."})}});
 Object.entries(cnt).forEach(([a,n])=>n>=5&&F.push({s:"med",t:`${a} made ${n} sensitive reads`,w:"A high volume of reads can mean bulk export or an agent stuck in a loop.",x:"Set a daily read limit for this agent."}));
-done("access",F,`<p class="note">Data flows. Red lines are risky.</p>`+flow(ev,allow),`${ev.length} events from ${Object.keys(dec).length} agents checked against ${allow.length} approved destinations.`)}
+LA={dec,allow,ev};done("access",F,`<p class="note">Data flows. Red lines are risky.</p>`+flow(ev,allow),`${ev.length} events from ${Object.keys(dec).length} agents checked against ${allow.length} approved destinations.`)}
 
-function rDrift(){const d=parse("drift");if(!d)return;const b=d.baseline,c=d.current,F=[],rows=[];let tot=0;
+function rDrift(){const d=parse("drift");if(!d)return;const b=d.baseline,c=d.current,F=[],rows=[];let tot=0;LD=[];
 if(b.model!==c.model)F.push({s:"med",t:"Model name changed",w:`${b.model} → ${c.model}.`,x:"Re-run your quality checks before relying on the new model."});
-b.probes.forEach(p=>{const q=c.probes.find(x=>x.id===p.id);if(!q)return;const sim=jac(p.output,q.output);tot+=sim;
+b.probes.forEach(p=>{const q=c.probes.find(x=>x.id===p.id);if(!q)return;const sim=jac(p.output,q.output);tot+=sim;LD.push({id:p.id,sim});
 const r1=REF.test(p.output),r2=REF.test(q.output),lr=q.output.length/Math.max(1,p.output.length);rows.push([p.id,p.prompt,pct(sim),r1===r2?"same":(r2?"now refuses":"no longer refuses")]);
 if(r1!==r2)F.push({s:"high",t:`Behavior flipped on probe ${p.id}`,w:`The AI ${r2?"now refuses":"no longer refuses"}: “${p.prompt}”`,x:"Ask the vendor for release notes. Test safety-critical prompts again."});
 else if(sim<.45)F.push({s:"med",t:`Answer changed a lot on probe ${p.id}`,w:`Only ${pct(sim)} of the wording overlaps: “${p.prompt}”.`,x:"Read both answers. Check the new one still has the key facts."});
@@ -220,22 +225,22 @@ L.forEach(l=>{if(!REV[l])F.push({s:"low",t:`${l} test set not yet reviewed by sp
 const t=`<table><tr><th>Language</th><th>Facts covered</th><th>Refusals</th><th>Avg length</th></tr>${M.map(m=>`<tr><td>${esc(m.l)}</td><td>${pct(m.rec)}</td><td>${pct(m.ref)}</td><td>${Math.round(m.len)}</td></tr>`).join("")}</table>`;
 done("bias",F,t+rv(L),`${d.length} answers across ${L.length} languages, compared with ${base}.`)}
 
-const TABS=[...Object.keys(NAMES),"report","brief"],LAB={report:"Audit report",brief:"Fellowship case"};
-function strip(){$("strip").innerHTML=TABS.map(k=>{let s="Not run";if(k==="brief")s="Printable";else if(k==="report")s=Object.keys(R).length?"View":"Empty";else if(R[k]){const h=R[k].F.filter(f=>f.s==="high").length,m=R[k].F.filter(f=>f.s==="med").length;s=h?h+" high":m?m+" medium":R[k].F.every(f=>f.s==="ok")?"Pass":"Low only"}
+const TABS=["home",...Object.keys(NAMES),"report","brief"],LAB={home:"Command center",report:"Audit report",brief:"Fellowship case"};
+function strip(){$("strip").innerHTML=TABS.map(k=>{let s="Not run";if(k==="home")s="Live";else if(k==="brief")s="Printable";else if(k==="report")s=Object.keys(R).length?"View":"Empty";else if(R[k]){const h=R[k].F.filter(f=>f.s==="high").length,m=R[k].F.filter(f=>f.s==="med").length;s=h?h+" high":m?m+" medium":R[k].F.every(f=>f.s==="ok")?"Pass":"Low only"}
 return `<button role="tab" aria-selected="${cur===k}" onclick="show('${k}')"><b>${LAB[k]||NAMES[k]}</b><span>${s}</span></button>`}).join("")}
-let cur="access";
-function show(k){cur=k;document.querySelectorAll(".tab").forEach(e=>e.classList.toggle("on",e.id==="t-"+k));strip();location.hash=k}
+let cur="home";
+function show(k){cur=k;document.querySelectorAll(".tab").forEach(e=>e.classList.toggle("on",e.id==="t-"+k));strip();if(k==="home")dash();location.hash=k}
 function report(){const ks=Object.keys(R);if(!ks.length){$("rep").innerHTML=`<h2>Audit report</h2><p class="note">Run at least one check first.</p><div class="row noprint"><button class="btn" onclick="all()">Run all checks on sample data</button></div>`;return}
 let pen=0,H=[],all_=[];ks.forEach(k=>R[k].F.forEach(f=>{pen+={high:15,med:6,low:2,ok:0}[f.s];if(f.s==="high")H.push(f);if(f.x&&f.s!=="ok")all_.push(f.x)}));
-const sc=Math.round(100/(1+pen/40));curSc=sc;const v=sc>=85?["Low concern","var(--ok)"]:sc>=60?["Needs attention","var(--med)"]:["Act now","var(--high)"];
+const sc=Math.round(100/(1+pen/40));curSc=sc;const v=sc>=85?[SW?"Wasiwasi mdogo":"Low concern","var(--ok)"]:sc>=60?[SW?"Inahitaji uangalizi":"Needs attention","var(--med)"]:[SW?"Chukua hatua sasa":"Act now","var(--high)"];
 const fixes=[...new Set(H.map(f=>f.x).filter(Boolean))].slice(0,5);
-$("rep").innerHTML=`<h2>Audit report</h2><p class="note">${ks.length} of 4 checks run. Generated ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}.</p>
+$("rep").innerHTML=`<h2>${SW?"Ripoti ya ukaguzi":"Audit report"}</h2><p class="note">${ks.length} of 4 checks run. Generated ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}.</p>
 <div class="score"><svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Score ${sc} of 100"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="60" cy="60" r="50" fill="none" stroke="${v[1]}" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="${314*(1-sc/100)}" transform="rotate(-90 60 60)" style="animation:ring 1s ease-out"/><text x="60" y="68" text-anchor="middle" font-size="30" font-family="Newsreader,Georgia,serif" fill="currentColor">${sc}</text></svg><span class="v" style="color:${v[1]}">${v[0]}</span>${prevSc!==null&&prevSc!==sc?`<span class="note">was ${prevSc}</span>`:""}</div>
-<p>${H.length?`${H.length} serious problem${H.length>1?"s":""} found. These put patient, client or financial data at risk, or mean the AI treats some people worse.`:"No serious problems found in the data provided."}</p>
-${fixes.length?`<h4 style="margin-top:14px">Do these first</h4><ol>${fixes.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}
+<p>${SW?(H.length?`Matatizo makubwa ${H.length} yamepatikana. Yanaweka data ya wagonjwa, wateja au fedha hatarini, au yanaonyesha AI inawahudumia watu wengine vibaya.`:"Hakuna matatizo makubwa yaliyopatikana katika data iliyotolewa."):(H.length?`${H.length} serious problem${H.length>1?"s":""} found. These put patient, client or financial data at risk, or mean the AI treats some people worse.`:"No serious problems found in the data provided.")}</p>
+${fixes.length?`<h4 style="margin-top:14px">${SW?"Fanya haya kwanza":"Do these first"}</h4><ol>${fixes.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}
 ${ks.map(k=>`<div class="mod"><h3>${NAMES[k]}</h3><p class="note">${esc(R[k].note)}</p>${fl(R[k].F)}</div>`).join("")}
-<div class="row noprint"><button class="btn g" onclick="all()">Re-run all on sample data</button></div>`}
-function all(){const p=curSc;["access","drift","privacy","bias"].forEach(k=>{load(k);run(k)});prevSc=p;report();show("report")}
+${notice(sc,v)}<div class="row noprint"><button class="btn g" onclick="all()">Re-run all on sample data</button></div>`}
+function all(){const p=curSc;["access","drift","privacy","bias"].forEach(k=>{load(k);run(k)});prevSc=p;report();show("home")}
 ["access","drift","privacy","bias"].forEach(k=>{$(k+"-in").addEventListener("input",()=>live(k));const r=$(k+"-in").parentNode.querySelector(".row"),l=document.createElement("label"),i=document.createElement("input");l.className="btn g";l.textContent="Open your own file";i.type="file";i.hidden=true;i.accept=".json,.txt";i.onchange=()=>{const f=i.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$(k+"-in").value=rd.result;run(k)};rd.readAsText(f)};l.append(i);r.append(l)});
 $("access-allow").addEventListener("input",()=>live("access"));
 function flow(ev,al){const A=[...new Set(ev.map(e=>e.agent))],D=[...new Set(ev.map(e=>e.dest))],H=Math.max(A.length,D.length)*40+10,py=(i,m)=>20+(m>1?i*((H-40)/(m-1)):(H-40)/2),P={};
@@ -252,6 +257,22 @@ function tourOpen(){ti=0;draw();$("tour").showModal()}
 function tour(d){if(d<0||ti+d>=ST.length){$("tour").close();try{localStorage.setItem("tl","1")}catch(e){}return}ti+=d;draw()}
 const REV={};function rev(e){REV[e.dataset.l]=e.checked;run("bias")}
 function rv(L){return`<p class="note" style="margin-top:12px">Reviewed by community speakers</p><div style="margin:0 0 12px">${L.map(l=>`<label class="rv"><input type="checkbox" data-l="${esc(l)}" ${REV[l]?"checked":""} onchange="rev(this)">${esc(l)}</label>`).join("")}</div>`}
+let LA=null,SW=0,LD=[];
+const WS={high:15,med:6,low:2,ok:0},RK={high:3,med:2,low:1,ok:0},ms=F=>Math.round(100/(1+F.reduce((a,f)=>a+WS[f.s],0)/40));
+function dash(){if(!R.access||!LA)return;
+const A=Object.values(R).flatMap(r=>r.F),hi=A.filter(f=>f.s=='high').length,me=A.filter(f=>f.s=='med').length,sc=curSc??ms(A),col=sc>=85?'var(--ok)':sc>=60?'var(--med)':'var(--high)',ag=Object.keys(LA.dec),AF=a=>R.access.F.filter(f=>f.t.includes(a)),sv=a=>{const F=AF(a);return F.some(f=>f.s=='high')?'Critical':F.some(f=>f.s=='med')?'Attention':'Monitored'},cc=s=>s=='Critical'?'var(--high)':s=='Attention'?'var(--med)':'var(--ok)',chg=R.drift?R.drift.F.filter(f=>f.s!='ok').length:0,rec=LA.ev.length+LD.length*2+(($('bias-in').value.match(/"lang"/g))||[]).length,top=A.filter(f=>f.s!='ok').sort((a,b)=>RK[b.s]-RK[a.s]);
+const K=[['Connected systems',ag.length,ag.filter(a=>sv(a)=='Monitored').length+' monitored','var(--ok)'],['Records analysed',rec,'processed locally','var(--acc)'],['Critical findings',hi,me+' medium',hi?'var(--high)':'var(--ok)'],['Changes detected',chg,chg?'review required':'stable',chg?'var(--med)':'var(--ok)']];
+$('kpis').innerHTML=K.map(([l,v,s,c])=>`<div class='kpi'><span>${l}</span><b>${v}</b><small style='color:${c}'>${s}</small></div>`).join('');
+const mods=[['Agent Inspector','access'],['Data Exposure','privacy'],['Change Detector','drift'],['Reliability','bias']];
+$('gauge').innerHTML=`<div class='ph'><h3>Trust score</h3>${prevSc!==null&&prevSc!==sc?`<small class='note' style='margin:0'>was ${prevSc}</small>`:''}</div><svg viewBox='0 0 180 110' width='100%' style='max-width:260px;display:block;margin:0 auto 8px' role='img' aria-label='Trust score ${sc} of 100'><path d='M20 95A70 70 0 0 1 160 95' fill='none' stroke='var(--line)' stroke-width='14' stroke-linecap='round'/><path d='M20 95A70 70 0 0 1 160 95' fill='none' stroke='${col}' stroke-width='14' stroke-linecap='round' pathLength='100' stroke-dasharray='${sc} 100'/><text x='90' y='80' text-anchor='middle' font-size='34' font-weight='600' fill='currentColor'>${sc}</text><text x='90' y='100' text-anchor='middle' font-size='9' fill='var(--mut)'>TRUST SCORE</text></svg>`+mods.map(([n,k])=>{const r=R[k],ok=r&&r.F.every(f=>f.s=='ok');return `<div class='mr'><span>${n}</span><b style='color:${!r?'var(--mut)':ok?'var(--ok)':ms(r.F)<60?'var(--high)':'var(--med)'}'>${!r?'Not run':ok?'Pass':ms(r.F)+'/100'}</b></div>`}).join('');
+const n=LD.length,X=i=>n>1?25+i*(310/(n-1)):180,Y=s=>130-s*100,pts=LD.map((d,i)=>X(i)+','+Y(d.sim)).join(' ');
+$('chg').innerHTML=`<div class='ph'><h3>Behaviour change monitor</h3><button class='btn g' onclick='demo(fixed)'>Re-run audit</button></div>`+(n?`<svg viewBox='0 0 360 150' width='100%' role='img' aria-label='Answer similarity to baseline per test question'><defs><linearGradient id='ag' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='var(--acc)' stop-opacity='.35'/><stop offset='1' stop-color='var(--acc)' stop-opacity='0'/></linearGradient></defs><line x1='20' y1='30' x2='340' y2='30' stroke='var(--pur)' stroke-dasharray='5 4'/>${n>1?`<polygon points='${X(0)},130 ${pts} ${X(n-1)},130' fill='url(#ag)'/>`:''}<polyline points='${pts}' fill='none' stroke='var(--acc)' stroke-width='2.5'/>${LD.map((d,i)=>`<circle cx='${X(i)}' cy='${Y(d.sim)}' r='5' fill='var(--card)' stroke='var(--acc)' stroke-width='2'><title>${esc(d.id)}: ${pct(d.sim)} similar to baseline</title></circle><text x='${X(i)}' y='146' text-anchor='middle' font-size='9' fill='var(--mut)'>${esc(d.id.slice(0,10))}</text>`).join('')}</svg><p class='note'>Dashed line: baseline. Solid line: today\u2019s answers. Hover a point for detail.</p>`:`<p class='note'>Run the Change Detector to see behaviour over time.</p>`)+`<div class='ana'><b>Summary:</b> ${top[0]?esc(top[0].t)+'. '+esc(top[0].x||''):'No action needed.'}</div>`;
+$('flowp').innerHTML=`<div class='ph'><h3>Live data-flow map</h3></div><p class='note'>Red lines are risky.</p>`+flow(LA.ev,LA.allow);
+$('assets').innerHTML=`<div class='ph'><h3>Connected AI systems</h3></div><div style='overflow-x:auto'><table><tr><th>Agent</th><th>Approved access</th><th>Integrity</th><th>Status</th><th>Findings</th></tr>${ag.map(a=>{const F=AF(a),s=sv(a),q=ms(F),c=cc(s);return `<tr><td><b>${esc(a)}</b></td><td>${esc(LA.dec[a].join(', ').replace(/_/g,' '))}</td><td><div class='bar'><i style='width:${q}%;background:${c}'></i></div><small>${q}%</small></td><td><span class='st' style='color:${c}'>${s}</span></td><td>${F.length}</td></tr>`}).join('')}</table></div>`;
+$('recent').innerHTML=`<div class='ph'><h3>Recent audit findings</h3></div>`+fl(top.slice(0,3))}
+function _x(){}
+function notice(sc,v){if(!LA)return"";const ag=Object.values(LA.dec),n=ag.length,res=[...new Set(ag.flat())].map(x=>x.replace(/_/g," ")).join(", "),dst=LA.allow.filter(x=>x!=="internal").join(", "),d=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+return`<div class="mod"><h3>${SW?"Taarifa kwa umma":"Public AI transparency notice"}</h3><p class="note">${SW?"Weka hii mapokezi au kwenye tovuti yako.":"Display this at reception or on your website."}</p><div class="notice"><svg class="badge" viewBox="0 0 64 64" role="img" aria-label="AI audited badge"><circle cx="32" cy="32" r="29" fill="none" stroke="${v[1]}" stroke-width="5"/><path d="M20 33l8 8 16-17" fill="none" stroke="${v[1]}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h4>${SW?"Tunakagua AI tunayotumia":"We audit the AI we use"}</h4><p>${SW?`Tunatumia wasaidizi ${n} wa AI. Wanaweza kufikia: ${esc(res)}. Data inaweza kutumwa kwa: ${esc(dst)||"hakuna huduma za nje"}. Ukaguzi wa mwisho: ${d}. Matokeo: ${v[0]} (${sc}/100). Una swali? Uliza wafanyakazi wetu.`:`We use ${n} AI assistants. They can access: ${esc(res)}. Data may be sent to: ${esc(dst)||"no outside services"}. Last check: ${d}. Result: ${v[0]} (${sc}/100). Questions? Ask our staff.`}</p></div></div></div>`}
 function hl(t,o){let h=esc(t);[...new Set(o.map(x=>x.m))].forEach(m=>{h=h.split(esc(m)).join("<mark>"+esc(m)+"</mark>")});return h}
 function crc(b){let c,t=crc.t||(crc.t=[...Array(256)].map((_,n)=>{c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^c>>>1:c>>>1;return c>>>0}));c=-1;for(const x of b)c=t[(c^x)&255]^c>>>8;return(c^-1)>>>0}
 function zip(F){const e=new TextEncoder(),P=[],C=[];let o=0;for(const[n,s]of Object.entries(F)){const nb=e.encode(n),d=e.encode(s),c=crc(d),h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nb.length,true);P.push(h.buffer,nb,d);const g=new DataView(new ArrayBuffer(46));g.setUint32(0,0x02014b50,true);g.setUint16(4,20,true);g.setUint16(6,20,true);g.setUint16(8,0x0800,true);g.setUint32(16,c,true);g.setUint32(20,d.length,true);g.setUint32(24,d.length,true);g.setUint16(28,nb.length,true);g.setUint32(42,o,true);C.push(g.buffer,nb);o+=30+nb.length+d.length}
@@ -260,6 +281,7 @@ function PACK(){return{"README.txt":"Trust Ledger sample data pack\nFictional da
 async function pack(){try{const d=await claude.use("downloads");if(d)await d.save({filename:"trust-ledger-sample-pack.zip",data:zip(PACK())})}catch(e){}}
 try{if(!localStorage.getItem("tl"))setTimeout(tourOpen,400)}catch(e){setTimeout(tourOpen,400)}
 try{claude.use("downloads").then(d=>{if(d)$("pack").hidden=false}).catch(()=>{})}catch(e){}
+["access","drift","privacy","bias"].forEach(k=>{load(k);run(k)});
 strip();report();const h=location.hash.slice(1);if(TABS.includes(h))show(h);
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(TABS.includes(h)&&h!==cur)show(h)});
 </script></body></html>
