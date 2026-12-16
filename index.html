@@ -16,7 +16,7 @@ h1{font:600 clamp(28px,5vw,44px)/1.1 Newsreader,Georgia,serif;margin:0 0 8px;let
 h2{font:600 24px/1.2 Newsreader,Georgia,serif;margin:0 0 6px}
 h4{margin:0 0 4px;font-size:15px}
 .sub{color:var(--mut);max-width:62ch;margin:0 0 22px}
-.strip{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--line);background:var(--card);border-radius:6px;overflow:hidden;margin-bottom:22px}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--card);border-radius:6px;overflow:hidden;margin-bottom:22px}
 .strip button{all:unset;cursor:pointer;padding:12px 14px;border-right:1px solid var(--line);display:block}
 .strip button:last-child{border-right:0}
 .strip button:focus-visible,.btn:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -80,7 +80,7 @@ textarea,input{border-radius:8px}textarea:focus,input:focus{border-color:var(--a
 @media print{:root,:root[data-theme]{--bg:#fff;--ink:#000;--mut:#444;--line:#ccc;--card:#fff;--acc:#0b5c6b;--accfg:#fff;--high:#b3261e;--med:#9a5b00;--ok:#1e7b4f;--code:#f4f4f4}body{background:#fff}}
 </style></head><body><div class="w">
 <div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="var(--acc)"/><path d="M20 8l9 3.5v7c0 6-4 10.5-9 12.5-5-2-9-6.5-9-12.5v-7z" fill="none" stroke="var(--accfg)" stroke-width="2.2" stroke-linejoin="round"/><path d="M15.5 19.5l3.2 3.2 5.8-6" fill="none" stroke="var(--accfg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1>Trust Ledger</h1><div class="badges"><span>Open source</span><span>Runs in your browser</span><span>No data uploaded</span></div></div></div>
-<p class="sub">Open-source audit toolkit for AI used in small clinics, NGOs and schools. Every check runs in this browser. Nothing is uploaded.</p>
+<p class="sub">Open-source audit toolkit for AI used in small clinics, NGOs and schools.</p>
 <div class="hero"><div><h4>Try it on a sample organization</h4><p class="note" style="margin:0">Mwangaza Community Clinic (fictional) runs three AI agents for intake, billing and outreach. Audit them, then apply the fixes and watch the score change. Edit any sample and results update live.</p></div><div class="row" style="margin:0"><button class="btn" onclick="demo(0)">Audit the clinic</button><button class="btn g" onclick="demo(1)">Apply fixes and re-audit</button><button class="btn g" onclick="tourOpen()">Take the tour</button></div></div>
 
 <nav class="strip" role="tablist" id="strip"></nav>
@@ -121,21 +121,11 @@ textarea,input{border-radius:8px}textarea:focus,input:focus{border-color:var(--a
 <div class="row"><button class="btn" onclick="run('bias')">Test</button><button class="btn g" onclick="load('bias')">Load sample</button></div></div>
 <div id="bias-out" aria-live="polite"><p class="note">Load the sample, then test.</p></div></div></section>
 
-<section id="t-brief" class="tab"><article class="brief"><h2>Trust Ledger: making AI auditable for small organizations</h2>
-<p class="note">Mozilla Fellowship project brief. Wairimu Kimani, EcoWave. Nairobi, Kenya.</p>
-<h4>Who it serves</h4><div class="ppl"><div class="q"><h4>Clinic manager</h4><p>Needs to know if patient notes leave the building.</p></div><div class="q"><h4>NGO programme director</h4><p>Needs proof for donors that AI use is safe and fair.</p></div><div class="q"><h4>School head</h4><p>Needs to check AI tools used with student data.</p></div></div>
-<h4>The problem</h4><p>Clinics, NGOs and schools now use AI agents that read emails, records and documents. They cannot afford AI governance teams. They cannot tell what their agents access, where data goes, whether a vendor silently changed the model, or whether the AI serves their language community fairly.</p>
-<h4>The solution</h4><p>An open-source audit toolkit that any organization can run itself. Four checks: agent access, model change detection, privacy and security scanning, and reliability across local languages. Results arrive as a plain-language report a manager can act on.</p>
-<h4>What exists today</h4><p>A working prototype that runs entirely in the browser. It audits agent logs, detects silent model changes, finds personal data including Kenyan phone numbers, IDs and M-Pesa references, and compares answer quality in English, Swahili and Sheng.</p>
-<h4>12-month plan</h4><div class="tl"><span></span><span class="m">1</span><span class="m">2</span><span class="m">3</span><span class="m">4</span><span class="m">5</span><span class="m">6</span><span class="m">7</span><span class="m">8</span><span class="m">9</span><span class="m">10</span><span class="m">11</span><span class="m">12</span><span>Pilots</span><i class="b" style="grid-column:2/5"></i><span>Test sets</span><i class="b" style="grid-column:3/8"></i><span>CLI and proxy</span><i class="b" style="grid-column:5/9"></i><span>Drift registry</span><i class="b" style="grid-column:9/13"></i><span>Training, report</span><i class="b" style="grid-column:10/14"></i></div>
-<h4>Why it matters</h4><p>Trust in AI should not depend on budget. Small organizations hold the most sensitive data and have the least capacity to check how it is used.</p>
-<p class="note noprint">To save this page as a one-page PDF, use Export → PDF on the artifact page.</p></article>
-</section>
 <section id="t-report" class="tab">
 <div id="rep"></div></section>
 
 <dialog id="tour" aria-labelledby="tt"><h3 id="tt"></h3><p id="tp"></p><p class="note" id="ts"></p><div class="row"><button class="btn g" onclick="tour(-9)">Skip tour</button><button class="btn" id="tn" onclick="tour(1)">Next</button></div></dialog>
-<div class="noprint" style="margin-top:30px"><details><summary>How the checks work</summary><ul><li>Agent access: compares declared permissions with logged events and approved destinations, and scans outgoing payloads for personal data.</li><li>Model changes: compares answers to the same fixed questions over time, looking at wording, refusals and length. Flags changes even when the model name is the same.</li><li>Privacy: pattern matching for emails, Kenyan phone numbers, IDs, M-Pesa references and API keys, with a checksum test for card numbers.</li><li>Languages: measures how many expected facts each answer contains and how often the AI refuses, per language, against a baseline.</li></ul></details><details><summary>What’s next</summary><ul><li>Command-line tool and proxy that capture agent logs and probe results automatically.</li><li>Embedding-based similarity for drift detection.</li><li>Open Swahili and Sheng test sets reviewed by community speakers.</li><li>Shared, anonymized drift registry so one organization’s alert protects the rest.</li><li>Pilots with clinics and NGOs to tune thresholds.</li></ul></details><div class="row"><button class="btn g" id="pack" hidden onclick="pack()">Download sample data pack</button></div></div>
+<div class="noprint" style="margin-top:30px"><details><summary>How the checks work</summary><ul><li>Agent access: compares declared permissions with logged events and approved destinations, and scans outgoing payloads for personal data.</li><li>Model changes: compares answers to the same fixed questions over time, looking at wording, refusals and length. Flags changes even when the model name is the same.</li><li>Privacy: pattern matching for emails, Kenyan phone numbers, IDs, M-Pesa references and API keys, with a checksum test for card numbers.</li><li>Languages: measures how many expected facts each answer contains and how often the AI refuses, per language, against a baseline.</li></ul></details><details><summary>What’s next</summary><ul><li>Command-line tool and proxy that capture agent logs and probe results automatically.</li><li>Embedding-based similarity for drift detection.</li></ul></details><div class="row"><button class="btn g" id="pack" hidden onclick="pack()">Download sample data pack</button></div></div>
 
 </div>
 <script>
@@ -225,7 +215,7 @@ L.forEach(l=>{if(!REV[l])F.push({s:"low",t:`${l} test set not yet reviewed by sp
 const t=`<table><tr><th>Language</th><th>Facts covered</th><th>Refusals</th><th>Avg length</th></tr>${M.map(m=>`<tr><td>${esc(m.l)}</td><td>${pct(m.rec)}</td><td>${pct(m.ref)}</td><td>${Math.round(m.len)}</td></tr>`).join("")}</table>`;
 done("bias",F,t+rv(L),`${d.length} answers across ${L.length} languages, compared with ${base}.`)}
 
-const TABS=["home",...Object.keys(NAMES),"report","brief"],LAB={home:"Command center",report:"Audit report",brief:"Fellowship case"};
+const TABS=["home",...Object.keys(NAMES),"report"],LAB={home:"Command center",report:"Audit report"};
 function strip(){$("strip").innerHTML=TABS.map(k=>{let s="Not run";if(k==="home")s="Live";else if(k==="brief")s="Printable";else if(k==="report")s=Object.keys(R).length?"View":"Empty";else if(R[k]){const h=R[k].F.filter(f=>f.s==="high").length,m=R[k].F.filter(f=>f.s==="med").length;s=h?h+" high":m?m+" medium":R[k].F.every(f=>f.s==="ok")?"Pass":"Low only"}
 return `<button role="tab" aria-selected="${cur===k}" onclick="show('${k}')"><b>${LAB[k]||NAMES[k]}</b><span>${s}</span></button>`}).join("")}
 let cur="home";
